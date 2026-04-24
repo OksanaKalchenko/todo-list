@@ -1,0 +1,490 @@
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.page {
+  max-width: 750px;
+  min-height: 100vh;
+  position: relative;
+}
+
+.header {
+  padding-block-start: 40px;
+}
+
+.header__container {
+  display: flex;
+  gap: 18px;
+  flex-direction: column;
+}
+
+.title {
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.header__title {
+  font-size: 26px;
+}
+
+.header__panel {
+  display: flex;
+  gap: 16px;
+  height: 38px;
+}
+
+.field {
+  width: 100%;
+  position: relative;
+}
+
+.field__input {
+  border: 1px solid #6c63ff;
+  color: #6c63ff;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  border-radius: 5px;
+  height: 38px;
+  padding: 0 46px 0 16px;
+  width: 100%;
+}
+
+.field__input:focus {
+  outline: 3px solid #6c63ff66;
+}
+
+::placeholder {
+  color: #c3c1e5;
+}
+
+.field__search-button {
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-end: 16px;
+}
+
+.filter-menu-container {
+  position: relative;
+  border-radius: 5px;
+  font-family: "Kanit", sans-serif;
+  min-width: 165px;
+  height: 100%;
+}
+
+.filter-menu-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: #6c63ff;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: white;
+  padding: 0 6px 0 10px;
+  cursor: pointer;
+}
+
+.filter-menu-btn:focus {
+  background-color: #534cc2;
+  border: 2px solid #6c63ff;
+}
+
+.filter-menu-btn:hover {
+  box-shadow: 0 0 4px 0 #6c63ff;
+}
+
+.filter-menu-btn__image {
+  transition: transform 0.3s ease;
+}
+
+.filter-menu-btn__image--rotated {
+  transform: rotate(180deg);
+}
+
+.filter-menu-list {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  padding-block-start: 3px;
+  padding-block-end: 7px;
+  background-color: white;
+  color: #6c63ff;
+  border: 1px solid #6c63ff;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 400;
+  z-index: 1;
+  width: 100%;
+}
+
+.filter-menu-list--visible {
+  display: flex;
+}
+
+.filter-menu-item {
+  padding: 0px 5px;
+  cursor: pointer;
+}
+
+.filter-menu-item:hover {
+  background-color: rgb(108, 99, 255, 0.2);
+}
+
+.color-sheme-button {
+  display: flex;
+  flex-shrink: 0;
+  background-color: #6c63ff;
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  position: relative;
+  cursor: pointer;
+}
+
+.color-sheme-button:hover {
+  background-color: #5850dd;
+  box-shadow: 0 0 4px 0 #6c63ff;
+}
+
+.color-sheme-button-image {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 7px;
+}
+
+.delete-all-button {
+  background-color: #6c63ff;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 400;
+  color: white;
+  padding: 0 20px 0 20px;
+  cursor: pointer;
+}
+
+.delete-all-button_disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.add-note-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  inset-inline-end: 32px;
+  inset-block-end: 32px;
+  background-color: transparent;
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.add-note-button:hover svg circle,
+.add-note-button:focus svg circle {
+  fill: #534cc2;
+}
+
+.undo-button {
+  position: absolute;
+  inset-inline-start: 32px;
+  inset-block-end: 32px;
+  width: 123px;
+  height: 38px;
+  background-color: #534cc2;
+  border: 2px solid #6c63ff;
+  border-radius: 4px;
+  font-family: "Kanit", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #fff;
+  text-align: end;
+  padding: 0 7px;
+  display: none;
+  cursor: pointer;
+}
+
+.undo-button-visible {
+  display: block;
+}
+
+.undo-button:focus,
+.undo-button:hover {
+  background-color: #6c63ff;
+}
+
+.undo-button__container {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: end;
+  position: relative;
+}
+
+.undo-button__text {
+  padding-left: 19px;
+}
+
+.undo-timer {
+  font-weight: 700;
+  text-align: center;
+}
+
+.animation {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  left: 4.5px;
+  top: -2px;
+}
+
+.popup {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.5);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: 5;
+  align-items: start;
+  justify-content: center;
+  visibility: hidden;
+}
+
+.popup__new-card {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+  background-color: var(--white-color, #fff);
+  border-radius: 15px;
+  margin-block-start: 118px;
+  min-width: 500px;
+  min-height: 289px;
+  padding: 11px 30px 18px;
+}
+
+.popup_is-opened {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: all;
+}
+
+.popup__title {
+  font-size: 24px;
+}
+
+.popup__form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+.field__input-popup {
+  padding: 11px 16px;
+}
+
+.popup__buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: auto;
+}
+
+.popup__button {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  font-family: "Kanit", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 5px;
+}
+
+.popup__button-cancel {
+  color: #6c63ff;
+  background-color: #fff;
+  border: 1px solid #6c63ff;
+  cursor: pointer;
+}
+
+.popup__button-apply {
+  color: #fff;
+  background-color: #6c63ff;
+  cursor: pointer;
+}
+
+.tasks-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.todo__list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  padding: 13px 0;
+  margin: 0 auto;
+  max-width: 520px;
+  width: 100%;
+}
+
+.todo-item {
+  display: flex;
+  padding: 15px 0;
+}
+
+.todo-item:not(:first-child) {
+  border-block-start: 1px solid rgba(108, 99, 255, 0.5);
+}
+
+.todo-item__label {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+}
+
+.checkbox-span {
+  display: inline-block;
+  background-color: transparent;
+  border: 1px solid #6c63ff;
+  vertical-align: middle;
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked + span {
+  background-image: url(/images/checkbox.svg);
+  background-size: auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #6c63ff;
+}
+
+input[type="checkbox"]:checked ~ .todo-item__text {
+  text-decoration: line-through;
+  color: rgba(37, 37, 37, 0.5);
+}
+
+.todo-item__text {
+  font-family: "Kanit", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  color: #252525;
+  background-color: transparent;
+}
+
+.todo-item__text:focus {
+  outline: none;
+}
+
+.todo-item__buttons-container {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.todo-item__button {
+  background-color: transparent;
+  cursor: pointer;
+  display: none;
+}
+
+.todo-item__button.todo-item__button_active {
+  display: flex;
+}
+
+.save-button,
+.cancel-button {
+  position: relative;
+}
+
+.save-button,
+.cancel-button {
+  width: 18px;
+  height: 18px;
+}
+
+.save-button::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 14px;
+  border-bottom: 3px solid #6c63ff;
+  border-right: 3px solid #6c63ff;
+  transform: rotate(45deg);
+  left: 4px;
+}
+
+.cancel-button::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-right: 3px solid red;
+  transform: rotate(45deg);
+  bottom: 5px;
+  left: -3px;
+}
+
+.cancel-button::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-left: 3px solid red;
+  transform: rotate(-45deg);
+  bottom: 5px;
+  left: 6px;
+}
+
+.todo-item__delete-button:hover path {
+  stroke: red;
+}
+
+.todo-item__edit-button:hover path {
+  stroke: #6c63ff;
+}
+
+.todo__list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.todo__list-empty__image {
+  max-width: 221px;
+  width: 100%;
+}
+
+.todo__list-empty__text {
+  font-family: "Kanit", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #252525;
+}
+
+.no-task_hidden {
+  display: none;
+}
